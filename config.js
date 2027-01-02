@@ -10,11 +10,11 @@ window.SITE = {
   seller: '',
 
   // Keep these the same as OFFERS in lib/plan.js of the extension.
-  // Example: { name: 'Monthly', price: '₹99', per: 'per month', link: 'https://checkout.dodopayments.com/buy/pdt_...' }
+  // `price` is for India, `usd` for all other countries. Both must match the product in the Dodo Payments dashboard.
+  // Example: { name: 'Monthly', price: '₹649', usd: '$7', per: 'per month', link: 'https://checkout.dodopayments.com/buy/pdt_...' }
   offers: [
-    { name: 'Monthly', price: '', per: 'per month', link: '' },
-    { name: 'Yearly', price: '', per: 'per year', link: '' },
-    { name: 'Lifetime', price: '', per: 'one payment', link: '' }
+    { name: 'Monthly', price: '₹649', usd: '$7', per: 'per month', link: '' },
+    { name: 'Yearly', price: '₹5,199', usd: '$56', per: 'per year', link: '' }
   ],
 
   // Where subscribers manage or cancel: https://customer.dodopayments.com/login/<business id>
