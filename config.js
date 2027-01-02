@@ -4,10 +4,10 @@ window.SITE = {
   store: '',
 
   // Public contact address, shown on the support, terms and refund pages. Everyone can see it.
-  email: '',
+  email: 'manimohan8991@gmail.com',
 
   // Your name or business name, shown in the terms as the seller.
-  seller: '',
+  seller: 'Manimohan',
 
   // Keep these the same as OFFERS in lib/plan.js of the extension.
   // `price` is for India, `usd` for all other countries. Both must match the product in the Dodo Payments dashboard.
