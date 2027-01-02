@@ -16,12 +16,16 @@
   if (site.seller) all('[data-seller]', e => { e.textContent = site.seller; });
   if (web(site.portal)) all('[data-portal]', e => e.replaceChildren(el('a', { href: site.portal, textContent: 'customer portal' })));
 
-  // Prices
-  const offers = (site.offers || []).filter(o => web(o.link) && o.price);
+  // Prices. They are shown as soon as they are filled in; the Buy button follows when the payment link is there.
+  const offers = (site.offers || []).filter(o => o.price), selling = offers.some(o => web(o.link));
+  const money = (amount, per, where) => (amount ? [el('p', { className: 'price', textContent: amount }), el('p', { className: 'per', textContent: [per, where].filter(Boolean).join(' ') })] : []);
   if (offers.length) {
     all('[data-offers]', box => box.replaceChildren(...offers.map(o => el('div', { className: 'offer' },
-      el('h3', { textContent: o.name }), el('p', { className: 'price', textContent: o.price }), el('p', { className: 'per', textContent: o.per || '' }),
-      el('a', { className: 'btn', href: o.link, textContent: `Buy ${o.name}` })))));
+      el('h3', { textContent: o.name }), ...money(o.price, o.per, o.usd && 'in India'), ...money(o.usd, o.per, 'in other countries'),
+      web(o.link) ? el('a', { className: 'btn', href: o.link, textContent: `Buy ${o.name}` }) : el('p', { className: 'per', textContent: 'Available soon' })))));
+    if (!selling) all('.note[data-selling=no]', e => { e.textContent = 'These are the prices of Pro. You can buy it here soon. Until then every feature is free.'; });
+  }
+  if (selling) {
     all('[data-selling=no]', e => { e.hidden = true; });
     all('[data-selling=yes]', e => { e.hidden = false; });
   }
